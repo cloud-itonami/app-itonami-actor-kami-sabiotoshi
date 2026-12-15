@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kami-sabiotoshi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiActorKamiSabiotoshi",
+  "ontologySha256": "4833af050d8b266c75ae83138ba132a9325bd58a790d9ec5d0d1572ddeb185e6",
+  "ontologyMetadataSha256": "ef522ecb50a49c7bad51e54cdcac3620db8bef8e121bc9f1bf12e6e344e2c5f8",
+  "sdkTreeSha256": "6b11e12999c7d8849a57df428ab37d6256b2ab871b69ec93337a3f419883f802",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4e15ba5075b912c9b6fe4eec4f479bd5179dd55742987c96b84f079b652b2adc"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0b4f653941fffdecdf61d8935a4eb1fe64933260112f2f19a432db41d2a1ec3d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4d9e4af695ccbca214f0b3bfe28ddec35e5600aa6875daf1a5528df350f25f32"
+    },
+    {
+      "path": "sdk/ontology/actions/createRustyItem.ts",
+      "sha256": "e91ac06a2df071a39b74f83fcd2f48d602c7e746b1467c038f1563d1439cc26f"
+    },
+    {
+      "path": "sdk/ontology/actions/scoreRustZone.ts",
+      "sha256": "8ea766e2328085bfaadb20492d0f1807e7423271dbfedb441946622d29aad050"
+    },
+    {
+      "path": "sdk/ontology/actions/startPlayerSession.ts",
+      "sha256": "717f4b8974954d4bb79ba6c71193837385d9010cb67ffaeef99300530264fa14"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerSocialPipeline.ts",
+      "sha256": "9d60339558a8e6643c0ac7f7a6299f89eca92849e36983bc8ba717596a270e51"
+    },
+    {
+      "path": "sdk/ontology/actions/updateActorManifest.ts",
+      "sha256": "cb2288bce007d854957b5543e3af1633406b98a76591042d18789f32ea32e75e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "90f334563db7f1635d06463d131cb70f0d57f3a22e5fc79197374675b443623a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "abd939148cf0985bf99122369fe4a1fe62a1df67b4bb84314dfbb7a73f3251f0"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorManifest.ts",
+      "sha256": "a7c58097e5d336fccd95a67192c19af875ea1b899162bcf66f8e39df8c6ec3fb"
+    },
+    {
+      "path": "sdk/ontology/objects/PlayerSession.ts",
+      "sha256": "8a960cdb48226707a7143cd7563ab4190788ead812c31fdd57cf6d3a81e5b23d"
+    },
+    {
+      "path": "sdk/ontology/objects/RustZone.ts",
+      "sha256": "71cd53a4c3d6854e53ed099dbc3aa76be569e392507e11f0c1ad0ad2e31de67e"
+    },
+    {
+      "path": "sdk/ontology/objects/RustyItem.ts",
+      "sha256": "fb9310c9bcf577838a1ab697b7459aa363170cb1b6af4d5d7cbe1420b89591fd"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPipeline.ts",
+      "sha256": "005b61cb278d4f088bbf40f487e6a4f3c5494413803ab363386e49962e8c9b5a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
