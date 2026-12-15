@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-actor-kami-sabiotoshi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kamisabiotoshiactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-actor-kami-sabiotoshi")
+  (:iri-base "https://itonami.cloud/ns/kami-sabiotoshi-actor#")
+
+  (class :kami-sabiotoshi-actor/RustyItem
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:primary-key :kami-sabiotoshi-actor/entityId)
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/itemName :kami-sabiotoshi-actor/itemCategory :kami-sabiotoshi-actor/rustCoveragePercent :kami-sabiotoshi-actor/originalPrice :kami-sabiotoshi-actor/restoredPrice :kami-sabiotoshi-actor/isActive])
+    (:invariant "An item transitions from cataloged -> in-play -> restored -> archived; no backward transitions are permitted.")
+    (:meaning "governed-state-machine"))
+
+  (class :kami-sabiotoshi-actor/RustZone
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:primary-key :kami-sabiotoshi-actor/entityId)
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/zoneName :kami-sabiotoshi-actor/difficultyTier :kami-sabiotoshi-actor/pointValue :kami-sabiotoshi-actor/surfaceAreaSqCm :kami-sabiotoshi-actor/isActive])
+    (:invariant "A rust zone's pointValue must be non-negative and difficultyTier must be in range [1, 5].")
+    (:meaning "domain-invariant"))
+
+  (class :kami-sabiotoshi-actor/PlayerSession
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:primary-key :kami-sabiotoshi-actor/entityId)
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/playerHandle :kami-sabiotoshi-actor/sessionStartedAt :kami-sabiotoshi-actor/sessionEndedAt :kami-sabiotoshi-actor/totalScore :kami-sabiotoshi-actor/washPressureKpa :kami-sabiotoshi-actor/isCompleted])
+    (:invariant "Only the actor with DID did:web:kami-sabiotoshi.etzhayyim.com may write to PlayerSession records; no external Tamaki world-model authority a")
+    (:meaning "access-control"))
+
+  (class :kami-sabiotoshi-actor/SocialPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:primary-key :kami-sabiotoshi-actor/entityId)
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/pipelineName :kami-sabiotoshi-actor/triggerType :kami-sabiotoshi-actor/lastRunAt :kami-sabiotoshi-actor/outputCount :kami-sabiotoshi-actor/isEnabled])
+    (:invariant "Social pipelines may only operate within the actor's declared capabilities (graph.query, graph.write, agent.chat, derive:social) and must no")
+    (:meaning "capability-boundary"))
+
+  (class :kami-sabiotoshi-actor/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:primary-key :kami-sabiotoshi-actor/entityId)
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/actorDid :kami-sabiotoshi-actor/familyRole :kami-sabiotoshi-actor/capabilityCount :kami-sabiotoshi-actor/manifestVersion :kami-sabiotoshi-actor/lastUpdated])
+    (:invariant "Once published, an ActorManifest version is immutable; updates require a new versioned record with incremented manifestVersion.")
+    (:meaning "audit-invariant"))
+
+  (relation :kami-sabiotoshi-actor/itemHasRustZone
+    (:from :kami-sabiotoshi-actor/RustyItem)
+    (:to :kami-sabiotoshi-actor/RustZone)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/sessionTargetsItem
+    (:from :kami-sabiotoshi-actor/PlayerSession)
+    (:to :kami-sabiotoshi-actor/RustyItem)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/pipelineProcessesSession
+    (:from :kami-sabiotoshi-actor/SocialPipeline)
+    (:to :kami-sabiotoshi-actor/PlayerSession)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/manifestDeclaresPipeline
+    (:from :kami-sabiotoshi-actor/ActorManifest)
+    (:to :kami-sabiotoshi-actor/SocialPipeline)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/rustZoneBelongsToItem
+    (:from :kami-sabiotoshi-actor/RustZone)
+    (:to :kami-sabiotoshi-actor/RustyItem)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (action :kami-sabiotoshi-actor/create-rusty-item
+    (:target :kami-sabiotoshi-actor/RustyItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing."))
+
+  (action :kami-sabiotoshi-actor/score-rust-zone
+    (:target :kami-sabiotoshi-actor/RustZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the scoring state of a rust zone after a player session cleans patches within it."))
+
+  (action :kami-sabiotoshi-actor/start-player-session
+    (:target :kami-sabiotoshi-actor/PlayerSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new gameplay session for a player targeting a specific rusty item."))
+
+  (action :kami-sabiotoshi-actor/trigger-social-pipeline
+    (:target :kami-sabiotoshi-actor/SocialPipeline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually triggers the derive:social pipeline to process recent player sessions."))
+
+  (action :kami-sabiotoshi-actor/update-actor-manifest
+    (:target :kami-sabiotoshi-actor/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a versioned update to the actor manifest, modifying capabilities or graph labels."))
+
+)
