@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RustZone } from './RustZone.js';
 import type { PlayerSession } from './PlayerSession.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +20,43 @@ import type {
 
 export namespace RustyItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'itemCategory'
+    | 'isFullyRestored'
+    | 'itemEra'
     | 'itemName'
-    | 'originalPrice'
-    | 'restoredPrice'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'restorationScore'
     | 'rustCoveragePercent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rustZones: RustZone.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly parentItem: $SingleLinkAccessor<RustZone>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sessionRecord: $SingleLinkAccessor<PlayerSession>;
-    readonly zoneRecord: $SingleLinkAccessor<RustZone>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogedAt'
+     */
+    readonly catalogedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +90,15 @@ export namespace RustyItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsFullyRestored'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isFullyRestored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemCategory'
+     *   display name: 'ItemEra'
      */
-    readonly itemCategory: $PropType['string'] | undefined;
+    readonly itemEra: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +108,21 @@ export namespace RustyItem {
     /**
      *   property status: active
      *
-     *   display name: 'OriginalPrice'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originalPrice: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RestoredPrice'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly restoredPrice: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RestorationScore'
+     */
+    readonly restorationScore: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -147,7 +171,7 @@ export interface RustyItem extends $ObjectTypeDefinition {
     strictProps: RustyItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RustyItem';
-    description: 'A vintage item in the KAMI catalog that players can blast rust off to restore.';
+    description: 'A vintage item in the KAMI wash catalog that carries rust zones and is targeted for restoration by players.';
     displayName: 'Rusty Item';
     icon: {
       type: 'blueprint';
@@ -156,20 +180,33 @@ export interface RustyItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rustZones: $ObjectMetadata.Link<RustZone, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      parentItem: $ObjectMetadata.Link<RustZone, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sessionRecord: $ObjectMetadata.Link<PlayerSession, false>;
-      zoneRecord: $ObjectMetadata.Link<RustZone, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogedAt'
+       */
+      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +240,15 @@ export interface RustyItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsFullyRestored'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFullyRestored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemCategory'
+       *   display name: 'ItemEra'
        */
-      itemCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      itemEra: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,15 +258,21 @@ export interface RustyItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginalPrice'
+       *   display name: 'OntologyVerificationState'
        */
-      originalPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RestoredPrice'
+       *   display name: 'RepositoryAnchorId'
        */
-      restoredPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RestorationScore'
+       */
+      restorationScore: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

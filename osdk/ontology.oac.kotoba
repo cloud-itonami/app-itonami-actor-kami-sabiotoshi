@@ -6,103 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-actor-kami-sabiotoshi")
   (:iri-base "https://itonami.cloud/ns/kami-sabiotoshi-actor#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kami-sabiotoshi-actor/RustyItem
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-sabiotoshi-actor/entityId)
-    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/itemName :kami-sabiotoshi-actor/itemCategory :kami-sabiotoshi-actor/rustCoveragePercent :kami-sabiotoshi-actor/originalPrice :kami-sabiotoshi-actor/restoredPrice :kami-sabiotoshi-actor/isActive])
-    (:invariant "An item transitions from cataloged -> in-play -> restored -> archived; no backward transitions are permitted.")
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/itemName :kami-sabiotoshi-actor/itemEra :kami-sabiotoshi-actor/rustCoveragePercent :kami-sabiotoshi-actor/restorationScore :kami-sabiotoshi-actor/isFullyRestored :kami-sabiotoshi-actor/catalogedAt])
+    (:invariant "An item transitions from RUSTY to PARTIALLY_RESTORED to FULLY_RESTORED; no backward transition is permitted without a new wash attempt.")
     (:meaning "governed-state-machine"))
 
   (class :kami-sabiotoshi-actor/RustZone
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-sabiotoshi-actor/entityId)
-    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/zoneName :kami-sabiotoshi-actor/difficultyTier :kami-sabiotoshi-actor/pointValue :kami-sabiotoshi-actor/surfaceAreaSqCm :kami-sabiotoshi-actor/isActive])
-    (:invariant "A rust zone's pointValue must be non-negative and difficultyTier must be in range [1, 5].")
-    (:meaning "domain-invariant"))
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/zoneLabel :kami-sabiotoshi-actor/severityLevel :kami-sabiotoshi-actor/washPressureKpa :kami-sabiotoshi-actor/lastScoredAt])
+    (:invariant "Severity level must remain in range [1,5]; wash pressure must be non-negative and scoring timestamp must be monotonically increasing.")
+    (:meaning "measurement-boundary"))
 
   (class :kami-sabiotoshi-actor/PlayerSession
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-sabiotoshi-actor/entityId)
-    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/playerHandle :kami-sabiotoshi-actor/sessionStartedAt :kami-sabiotoshi-actor/sessionEndedAt :kami-sabiotoshi-actor/totalScore :kami-sabiotoshi-actor/washPressureKpa :kami-sabiotoshi-actor/isCompleted])
-    (:invariant "Only the actor with DID did:web:kami-sabiotoshi.etzhayyim.com may write to PlayerSession records; no external Tamaki world-model authority a")
-    (:meaning "access-control"))
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/playerHandle :kami-sabiotoshi-actor/sessionStartedAt :kami-sabiotoshi-actor/washAttemptsCount :kami-sabiotoshi-actor/isActive :kami-sabiotoshi-actor/totalScore])
+    (:invariant "A session must have isActive=true at start; once isActive transitions to false, no further wash attempts may be recorded.")
+    (:meaning "session-lifecycle"))
 
   (class :kami-sabiotoshi-actor/SocialPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-sabiotoshi-actor/entityId)
-    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/pipelineName :kami-sabiotoshi-actor/triggerType :kami-sabiotoshi-actor/lastRunAt :kami-sabiotoshi-actor/outputCount :kami-sabiotoshi-actor/isEnabled])
-    (:invariant "Social pipelines may only operate within the actor's declared capabilities (graph.query, graph.write, agent.chat, derive:social) and must no")
-    (:meaning "capability-boundary"))
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/pipelineName :kami-sabiotoshi-actor/triggerSource :kami-sabiotoshi-actor/isEgressPermitted :kami-sabiotoshi-actor/lastRunAt])
+    (:invariant "Pipeline execution requires validationDigest to match the current VALIDATE_AND_EXECUTE admission token; egressPermitted must be true for ext")
+    (:meaning "admission-control"))
 
   (class :kami-sabiotoshi-actor/ActorManifest
     (:extends [:kotoba/Resource])
-    (:implements [:kami-sabiotoshi-actor/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kami-sabiotoshi-actor/entityId)
-    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/actorDid :kami-sabiotoshi-actor/familyRole :kami-sabiotoshi-actor/capabilityCount :kami-sabiotoshi-actor/manifestVersion :kami-sabiotoshi-actor/lastUpdated])
-    (:invariant "Once published, an ActorManifest version is immutable; updates require a new versioned record with incremented manifestVersion.")
-    (:meaning "audit-invariant"))
-
-  (relation :kami-sabiotoshi-actor/itemHasRustZone
-    (:from :kami-sabiotoshi-actor/RustyItem)
-    (:to :kami-sabiotoshi-actor/RustZone)
-    (:foreign-key :kami-sabiotoshi-actor/entityId))
-
-  (relation :kami-sabiotoshi-actor/sessionTargetsItem
-    (:from :kami-sabiotoshi-actor/PlayerSession)
-    (:to :kami-sabiotoshi-actor/RustyItem)
-    (:foreign-key :kami-sabiotoshi-actor/entityId))
-
-  (relation :kami-sabiotoshi-actor/pipelineProcessesSession
-    (:from :kami-sabiotoshi-actor/SocialPipeline)
-    (:to :kami-sabiotoshi-actor/PlayerSession)
-    (:foreign-key :kami-sabiotoshi-actor/entityId))
-
-  (relation :kami-sabiotoshi-actor/manifestDeclaresPipeline
-    (:from :kami-sabiotoshi-actor/ActorManifest)
-    (:to :kami-sabiotoshi-actor/SocialPipeline)
-    (:foreign-key :kami-sabiotoshi-actor/entityId))
+    (:required [:kami-sabiotoshi-actor/entityId :kami-sabiotoshi-actor/actorDid :kami-sabiotoshi-actor/actorRole :kami-sabiotoshi-actor/capabilities :kami-sabiotoshi-actor/manifestUpdatedAt])
+    (:invariant "actorDid must match did:web:kami-sabiotoshi.etzhayyim.com; executionMode must be 'resident'; no KAMI Engine ownership or Tamaki world-model")
+    (:meaning "identity-boundary"))
 
   (relation :kami-sabiotoshi-actor/rustZoneBelongsToItem
     (:from :kami-sabiotoshi-actor/RustZone)
     (:to :kami-sabiotoshi-actor/RustyItem)
     (:foreign-key :kami-sabiotoshi-actor/entityId))
 
+  (relation :kami-sabiotoshi-actor/playerSessionTargetsItem
+    (:from :kami-sabiotoshi-actor/PlayerSession)
+    (:to :kami-sabiotoshi-actor/RustyItem)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/socialPipelineProcessesSession
+    (:from :kami-sabiotoshi-actor/SocialPipeline)
+    (:to :kami-sabiotoshi-actor/PlayerSession)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/actorManifestGovernsPipeline
+    (:from :kami-sabiotoshi-actor/ActorManifest)
+    (:to :kami-sabiotoshi-actor/SocialPipeline)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (relation :kami-sabiotoshi-actor/rustZoneScoredBySession
+    (:from :kami-sabiotoshi-actor/RustZone)
+    (:to :kami-sabiotoshi-actor/PlayerSession)
+    (:foreign-key :kami-sabiotoshi-actor/entityId))
+
+  (cross-relation :kami-sabiotoshi-actor/kamiSabiotoshiActorToRepositoryAnchor
+    (:from :kami-sabiotoshi-actor/RustyItem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-sabiotoshi-actor/repositoryAnchorId))
+
+  (cross-relation :kami-sabiotoshi-actor/kamiSabiotoshiActorToCanonicalParent
+    (:from :kami-sabiotoshi-actor/RustyItem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-sabiotoshi-actor/canonicalTargetId))
+
   (action :kami-sabiotoshi-actor/create-rusty-item
     (:target :kami-sabiotoshi-actor/RustyItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing."))
+    (:meaning "Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata."))
 
   (action :kami-sabiotoshi-actor/score-rust-zone
     (:target :kami-sabiotoshi-actor/RustZone)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the scoring state of a rust zone after a player session cleans patches within it."))
+    (:meaning "Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp."))
 
   (action :kami-sabiotoshi-actor/start-player-session
     (:target :kami-sabiotoshi-actor/PlayerSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a new gameplay session for a player targeting a specific rusty item."))
+    (:meaning "Initiates a new governed player session for a KAMI wash game participant, linking to targeted items."))
 
   (action :kami-sabiotoshi-actor/trigger-social-pipeline
     (:target :kami-sabiotoshi-actor/SocialPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Manually triggers the derive:social pipeline to process recent player sessions."))
+    (:meaning "Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints."))
 
   (action :kami-sabiotoshi-actor/update-actor-manifest
     (:target :kami-sabiotoshi-actor/ActorManifest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Applies a versioned update to the actor manifest, modifying capabilities or graph labels."))
+    (:meaning "Applies a governed update to the kami-sabiotoshi actor manifest record, refreshing capabilities and execution mode."))
 
 )

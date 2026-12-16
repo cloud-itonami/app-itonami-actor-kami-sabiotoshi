@@ -18,20 +18,22 @@ import type {
 export namespace ActorManifest {
   export type PropertyKeys =
     | 'actorDid'
-    | 'capabilityCount'
+    | 'actorRole'
+    | 'canonicalTargetId'
+    | 'capabilities'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'familyRole'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'manifestVersion'
+    | 'manifestUpdatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredPipelines: SocialPipeline.ObjectSet;
+    readonly governedPipelines: SocialPipeline.ObjectSet;
   }
 
   export interface Props {
@@ -44,9 +46,21 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityCount'
+     *   display name: 'ActorRole'
      */
-    readonly capabilityCount: $PropType['integer'] | undefined;
+    readonly actorRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Capabilities'
+     */
+    readonly capabilities: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyRole'
-     */
-    readonly familyRole: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ManifestUpdatedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly manifestUpdatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: 'The governed manifest record for the kami-sabiotoshi actor, defining capabilities, graph labels, and DID identity.';
+    description: 'The governed manifest record for the kami-sabiotoshi resident actor, declaring capabilities and graph labels.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredPipelines: $ObjectMetadata.Link<SocialPipeline, true>;
+      governedPipelines: $ObjectMetadata.Link<SocialPipeline, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +181,21 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityCount'
+       *   display name: 'ActorRole'
        */
-      capabilityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      actorRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Capabilities'
+       */
+      capabilities: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyRole'
-       */
-      familyRole: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ManifestUpdatedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      manifestUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

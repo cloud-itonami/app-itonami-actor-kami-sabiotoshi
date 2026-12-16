@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createRustyItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogedAt: {
+      displayName: 'CatalogedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,14 +53,14 @@ export namespace createRustyItem {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isFullyRestored: {
+      displayName: 'IsFullyRestored';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    itemCategory: {
-      displayName: 'ItemCategory';
+    itemEra: {
+      displayName: 'ItemEra';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +71,23 @@ export namespace createRustyItem {
       nullable: false;
       type: 'string';
     };
-    originalPrice: {
-      displayName: 'OriginalPrice';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    restoredPrice: {
-      displayName: 'RestoredPrice';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    restorationScore: {
+      displayName: 'RestorationScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     rustCoveragePercent: {
       displayName: 'RustCoveragePercent';
@@ -92,9 +110,13 @@ export namespace createRustyItem {
   };
 
   /**
-   * Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.
+   * Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,15 +127,17 @@ export namespace createRustyItem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isFullyRestored?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly itemCategory: ActionParam.PrimitiveType<'string'>;
+    readonly itemEra: ActionParam.PrimitiveType<'string'>;
 
     readonly itemName: ActionParam.PrimitiveType<'string'>;
 
-    readonly originalPrice?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly restoredPrice?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly restorationScore?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly rustCoveragePercent: ActionParam.PrimitiveType<'double'>;
 
@@ -125,7 +149,7 @@ export namespace createRustyItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.
+     * Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createRustyItem.Params,
@@ -140,22 +164,25 @@ export namespace createRustyItem {
 }
 
 /**
- * Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.
+ * Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} itemCategory
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFullyRestored]
+ * @param {ActionParam.PrimitiveType<"string">} itemEra
  * @param {ActionParam.PrimitiveType<"string">} itemName
- * @param {ActionParam.PrimitiveType<"double">} [originalPrice]
- * @param {ActionParam.PrimitiveType<"double">} [restoredPrice]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [restorationScore]
  * @param {ActionParam.PrimitiveType<"double">} rustCoveragePercent
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace createRustyItem {
 export interface createRustyItem extends ActionDefinition<createRustyItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createRustyItem';
-    description: 'Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.';
+    description: 'Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.';
     displayName: 'Create Rusty Item';
     modifiedEntities: {
       RustyItem: {
