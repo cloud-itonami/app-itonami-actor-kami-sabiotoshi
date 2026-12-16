@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-actor-kami-sabiotoshi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objRustyItem = defineObject({
   apiName: "RustyItem",
   displayName: "Rusty Item",
   pluralDisplayName: "Rusty Items",
-  description: "A vintage item in the KAMI catalog that players can blast rust off to restore.",
+  description: "A vintage item in the KAMI wash catalog that carries rust zones and is targeted for restoration by players.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     itemName: str(),
-    itemCategory: str(),
+    itemEra: str(),
     rustCoveragePercent: dbl(),
-    originalPrice: dbl(),
-    restoredPrice: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    restorationScore: int(),
+    isFullyRestored: bool(),
+    catalogedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +156,23 @@ export const objRustZone = defineObject({
   apiName: "RustZone",
   displayName: "Rust Zone",
   pluralDisplayName: "Rust Zones",
-  description: "A scored region on a rusty item representing a cluster of rust patches with associated difficulty and point values.",
+  description: "A specific geographic or logical zone on a rusty item where rust accumulation is scored and monitored.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    zoneName: str(),
-    difficultyTier: int(),
-    pointValue: int(),
-    surfaceAreaSqCm: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    zoneLabel: str(),
+    severityLevel: int(),
+    washPressureKpa: dbl(),
+    lastScoredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,7 +182,7 @@ export const objPlayerSession = defineObject({
   apiName: "PlayerSession",
   displayName: "Player Session",
   pluralDisplayName: "Player Sessions",
-  description: "A single gameplay session where a player uses the KAMI high-pressure wash to clean a rusty item.",
+  description: "A governed session record tracking a player's interaction with the KAMI wash game.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,14 +190,16 @@ export const objPlayerSession = defineObject({
     entityId: str(),
     playerHandle: str(),
     sessionStartedAt: ts(),
-    sessionEndedAt: ts(),
-    totalScore: int(),
-    washPressureKpa: dbl(),
-    isCompleted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    washAttemptsCount: int(),
+    isActive: bool(),
+    totalScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +209,23 @@ export const objSocialPipeline = defineObject({
   apiName: "SocialPipeline",
   displayName: "Social Pipeline",
   pluralDisplayName: "Social Pipelines",
-  description: "A governed social pipeline that processes player interactions and generates derived social signals around rusty items.",
+  description: "A governed pipeline that derives social signals and engagement metrics from player and item interactions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     pipelineName: str(),
-    triggerType: str(),
+    triggerSource: str(),
+    isEgressPermitted: bool(),
     lastRunAt: ts(),
-    outputCount: int(),
-    isEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,30 +235,32 @@ export const objActorManifest = defineObject({
   apiName: "ActorManifest",
   displayName: "Actor Manifest",
   pluralDisplayName: "Actor Manifests",
-  description: "The governed manifest record for the kami-sabiotoshi actor, defining capabilities, graph labels, and DID identity.",
+  description: "The governed manifest record for the kami-sabiotoshi resident actor, declaring capabilities and graph labels.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actorDid: str(),
-    familyRole: str(),
-    capabilityCount: int(),
-    manifestVersion: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    actorRole: str(),
+    capabilities: str(),
+    manifestUpdatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkItemHasRustZone = defineLink({
-  apiName: "itemHasRustZone",
+export const linkRustZoneBelongsToItem = defineLink({
+  apiName: "rustZoneBelongsToItem",
   one: {
-    object: objRustyItem,
+    object: objRustZone,
     metadata: {
       apiName: "rustZones",
       displayName: "rustZones",
@@ -214,7 +269,7 @@ export const linkItemHasRustZone = defineLink({
     },
   },
   toMany: {
-    object: objRustZone,
+    object: objRustyItem,
     metadata: {
       apiName: "parentItem",
       displayName: "parentItem",
@@ -225,8 +280,8 @@ export const linkItemHasRustZone = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionTargetsItem = defineLink({
-  apiName: "sessionTargetsItem",
+export const linkPlayerSessionTargetsItem = defineLink({
+  apiName: "playerSessionTargetsItem",
   one: {
     object: objPlayerSession,
     metadata: {
@@ -248,8 +303,8 @@ export const linkSessionTargetsItem = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPipelineProcessesSession = defineLink({
-  apiName: "pipelineProcessesSession",
+export const linkSocialPipelineProcessesSession = defineLink({
+  apiName: "socialPipelineProcessesSession",
   one: {
     object: objSocialPipeline,
     metadata: {
@@ -262,71 +317,117 @@ export const linkPipelineProcessesSession = defineLink({
   toMany: {
     object: objPlayerSession,
     metadata: {
-      apiName: "pipelineRecord",
-      displayName: "pipelineRecord",
-      pluralDisplayName: "pipelineRecord",
+      apiName: "sourcePipeline",
+      displayName: "sourcePipeline",
+      pluralDisplayName: "sourcePipeline",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkManifestDeclaresPipeline = defineLink({
-  apiName: "manifestDeclaresPipeline",
+export const linkActorManifestGovernsPipeline = defineLink({
+  apiName: "actorManifestGovernsPipeline",
   one: {
     object: objActorManifest,
     metadata: {
-      apiName: "declaredPipelines",
-      displayName: "declaredPipelines",
-      pluralDisplayName: "declaredPipelines",
+      apiName: "governedPipelines",
+      displayName: "governedPipelines",
+      pluralDisplayName: "governedPipelines",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSocialPipeline,
     metadata: {
-      apiName: "declaringManifest",
-      displayName: "declaringManifest",
-      pluralDisplayName: "declaringManifest",
+      apiName: "governingManifest",
+      displayName: "governingManifest",
+      pluralDisplayName: "governingManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRustZoneBelongsToItem = defineLink({
-  apiName: "rustZoneBelongsToItem",
+export const linkRustZoneScoredBySession = defineLink({
+  apiName: "rustZoneScoredBySession",
   one: {
     object: objRustZone,
     metadata: {
-      apiName: "belongingItems",
-      displayName: "belongingItems",
-      pluralDisplayName: "belongingItems",
+      apiName: "scoringSessions",
+      displayName: "scoringSessions",
+      pluralDisplayName: "scoringSessions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPlayerSession,
+    metadata: {
+      apiName: "scoredZone",
+      displayName: "scoredZone",
+      pluralDisplayName: "scoredZone",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiSabiotoshiActorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiSabiotoshiActorGovernedRecords",
+      displayName: "kamiSabiotoshiActorGovernedRecords",
+      pluralDisplayName: "kamiSabiotoshiActorGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRustyItem,
     metadata: {
-      apiName: "zoneRecord",
-      displayName: "zoneRecord",
-      pluralDisplayName: "zoneRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiSabiotoshiActorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiSabiotoshiActorDomainItems",
+      displayName: "kamiSabiotoshiActorDomainItems",
+      pluralDisplayName: "kamiSabiotoshiActorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRustyItem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateRustyItem = defineCreateObjectAction({
   objectType: objRustyItem,
   apiName: "create-rusty-item",
   displayName: "Create Rusty Item",
-  description: "Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.",
+  description: "Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     itemName: reqStr(),
-    itemCategory: reqStr(),
+    itemEra: reqStr(),
     rustCoveragePercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -340,13 +441,13 @@ export const actionScoreRustZone = defineCreateObjectAction({
   objectType: objRustZone,
   apiName: "score-rust-zone",
   displayName: "Score Rust Zone",
-  description: "Updates the scoring state of a rust zone after a player session cleans patches within it.",
+  description: "Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    zoneName: reqStr(),
-    difficultyTier: reqInt(),
-    pointValue: reqInt(),
+    zoneLabel: reqStr(),
+    severityLevel: reqInt(),
+    washPressureKpa: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,13 +460,13 @@ export const actionStartPlayerSession = defineCreateObjectAction({
   objectType: objPlayerSession,
   apiName: "start-player-session",
   displayName: "Start Player Session",
-  description: "Initiates a new gameplay session for a player targeting a specific rusty item.",
+  description: "Initiates a new governed player session for a KAMI wash game participant, linking to targeted items.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     playerHandle: reqStr(),
     sessionStartedAt: reqTs(),
-    sessionEndedAt: reqTs(),
+    washAttemptsCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,13 +479,13 @@ export const actionTriggerSocialPipeline = defineCreateObjectAction({
   objectType: objSocialPipeline,
   apiName: "trigger-social-pipeline",
   displayName: "Trigger Social Pipeline",
-  description: "Manually triggers the derive:social pipeline to process recent player sessions.",
+  description: "Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     pipelineName: reqStr(),
-    triggerType: reqStr(),
-    lastRunAt: reqTs(),
+    triggerSource: reqStr(),
+    isEgressPermitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +498,13 @@ export const actionUpdateActorManifest = defineCreateObjectAction({
   objectType: objActorManifest,
   apiName: "update-actor-manifest",
   displayName: "Update Actor Manifest",
-  description: "Applies a versioned update to the actor manifest, modifying capabilities or graph labels.",
+  description: "Applies a governed update to the kami-sabiotoshi actor manifest record, refreshing capabilities and execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actorDid: reqStr(),
-    familyRole: reqStr(),
-    capabilityCount: reqInt(),
+    actorRole: reqStr(),
+    capabilities: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

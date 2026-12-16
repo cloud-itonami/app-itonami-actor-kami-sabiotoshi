@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kami-sabiotoshi-v1",
   "ontologyApiName": "cloudItonamiAppItonamiActorKamiSabiotoshi",
-  "ontologySha256": "4833af050d8b266c75ae83138ba132a9325bd58a790d9ec5d0d1572ddeb185e6",
-  "ontologyMetadataSha256": "ef522ecb50a49c7bad51e54cdcac3620db8bef8e121bc9f1bf12e6e344e2c5f8",
-  "sdkTreeSha256": "6b11e12999c7d8849a57df428ab37d6256b2ab871b69ec93337a3f419883f802",
-  "fileCount": 18,
+  "ontologySha256": "3ac9605114892933ea8d6ff865785fe1fa8e2584df4519690b94547f571c1032",
+  "ontologyMetadataSha256": "1db8adb4c0e83271d4a6ca385fbcfe2d74e1fd0477b02e86419a805ae13756a6",
+  "sdkTreeSha256": "ddf7e10afc784e4ccd5e1451ba630812290bd6b67775dd03602aa17380798cff",
+  "fileCount": 20,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "0b4f653941fffdecdf61d8935a4eb1fe64933260112f2f19a432db41d2a1ec3d"
+      "sha256": "2435db7e91716390bf540566f223821baff24d2199224f241cd7fa151060895b"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/createRustyItem.ts",
-      "sha256": "e91ac06a2df071a39b74f83fcd2f48d602c7e746b1467c038f1563d1439cc26f"
+      "sha256": "3654a198eee3526cca99ec4d87bb0a6fd204954e5d51f00a7486a75022952c38"
     },
     {
       "path": "sdk/ontology/actions/scoreRustZone.ts",
-      "sha256": "8ea766e2328085bfaadb20492d0f1807e7423271dbfedb441946622d29aad050"
+      "sha256": "8560f3ef9e1001fec69d80998f9821c6fc141c83c7f27dd07cd759ad83b83f68"
     },
     {
       "path": "sdk/ontology/actions/startPlayerSession.ts",
-      "sha256": "717f4b8974954d4bb79ba6c71193837385d9010cb67ffaeef99300530264fa14"
+      "sha256": "89e714d539f9913454299ea2f13d4bcb5eeb1067ac9c8f86b35bae897eb449af"
     },
     {
       "path": "sdk/ontology/actions/triggerSocialPipeline.ts",
-      "sha256": "9d60339558a8e6643c0ac7f7a6299f89eca92849e36983bc8ba717596a270e51"
+      "sha256": "a5b92fff074f4d6b86dce4f41f64d3a79391a55de42f77b7ee82b2e0c22806e1"
     },
     {
       "path": "sdk/ontology/actions/updateActorManifest.ts",
-      "sha256": "cb2288bce007d854957b5543e3af1633406b98a76591042d18789f32ea32e75e"
+      "sha256": "f16577ab4a40bf4b9b8740282a179056ada9a07f2089373ad6653e809bd9af6c"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,31 +48,39 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "90f334563db7f1635d06463d131cb70f0d57f3a22e5fc79197374675b443623a"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "abd939148cf0985bf99122369fe4a1fe62a1df67b4bb84314dfbb7a73f3251f0"
+      "sha256": "87b0124dba4bd6812fbbc40ffcb1462b4842ae636aeee36162258b27e072ed82"
     },
     {
       "path": "sdk/ontology/objects/ActorManifest.ts",
-      "sha256": "a7c58097e5d336fccd95a67192c19af875ea1b899162bcf66f8e39df8c6ec3fb"
+      "sha256": "adfdd9ab8a3d9f89a30232347b89d9c4c9d37b44d65a9929ec252b12933a20bb"
     },
     {
       "path": "sdk/ontology/objects/PlayerSession.ts",
-      "sha256": "8a960cdb48226707a7143cd7563ab4190788ead812c31fdd57cf6d3a81e5b23d"
+      "sha256": "bd56d51b6bd18bf88c52effaf20c2877e018f759ba8240a7c91c490376d3527c"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "88af148ba3d4a32b16cee1aeba09da6d5ac0284a3930b552324f96237f0fdf1c"
     },
     {
       "path": "sdk/ontology/objects/RustZone.ts",
-      "sha256": "71cd53a4c3d6854e53ed099dbc3aa76be569e392507e11f0c1ad0ad2e31de67e"
+      "sha256": "3792af68619debeece060dc44c89393337b7ae5f31b34c0ef51df388e78dade5"
     },
     {
       "path": "sdk/ontology/objects/RustyItem.ts",
-      "sha256": "fb9310c9bcf577838a1ab697b7459aa363170cb1b6af4d5d7cbe1420b89591fd"
+      "sha256": "76dd7b948d40e8e24cd697168d0d2490294731b67eda862dde3d948ae4462c62"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "29af0544bc0d377bd9335efea820a39d19e637ed0d1c84fb79c8c4b27200987f"
     },
     {
       "path": "sdk/ontology/objects/SocialPipeline.ts",
-      "sha256": "005b61cb278d4f088bbf40f487e6a4f3c5494413803ab363386e49962e8c9b5a"
+      "sha256": "8840425c7bcdebeb0bb0cccc386ef9aef45a43a4550320d1a6ba27ccf775a210"
     },
     {
       "path": "sdk/ontology/queries.ts",

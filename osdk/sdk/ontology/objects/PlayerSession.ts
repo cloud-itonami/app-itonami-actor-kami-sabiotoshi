@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RustyItem } from './RustyItem.js';
 import type { SocialPipeline } from './SocialPipeline.js';
+import type { RustZone } from './RustZone.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,35 @@ import type {
 
 export namespace PlayerSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'playerHandle'
-    | 'sessionEndedAt'
+    | 'repositoryAnchorId'
     | 'sessionStartedAt'
     | 'totalScore'
     | 'updatedAt'
     | 'validationDigest'
-    | 'washPressureKpa';
+    | 'washAttemptsCount';
 
   export interface Links {
-    readonly pipelineRecord: $SingleLinkAccessor<SocialPipeline>;
+    readonly scoredZone: $SingleLinkAccessor<RustZone>;
+    readonly sourcePipeline: $SingleLinkAccessor<SocialPipeline>;
     readonly targetedItems: RustyItem.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +81,15 @@ export namespace PlayerSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'IsActive'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +99,9 @@ export namespace PlayerSession {
     /**
      *   property status: active
      *
-     *   display name: 'SessionEndedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionEndedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,7 +113,7 @@ export namespace PlayerSession {
      *
      *   display name: 'TotalScore'
      */
-    readonly totalScore: $PropType['integer'] | undefined;
+    readonly totalScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +129,9 @@ export namespace PlayerSession {
     /**
      *   property status: active
      *
-     *   display name: 'WashPressureKpa'
+     *   display name: 'WashAttemptsCount'
      */
-    readonly washPressureKpa: $PropType['double'] | undefined;
+    readonly washAttemptsCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +162,7 @@ export interface PlayerSession extends $ObjectTypeDefinition {
     strictProps: PlayerSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PlayerSession';
-    description: 'A single gameplay session where a player uses the KAMI high-pressure wash to clean a rusty item.';
+    description: "A governed session record tracking a player's interaction with the KAMI wash game.";
     displayName: 'Player Session';
     icon: {
       type: 'blueprint';
@@ -155,19 +171,26 @@ export interface PlayerSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pipelineRecord: $ObjectMetadata.Link<SocialPipeline, false>;
+      scoredZone: $ObjectMetadata.Link<RustZone, false>;
+      sourcePipeline: $ObjectMetadata.Link<SocialPipeline, false>;
       targetedItems: $ObjectMetadata.Link<RustyItem, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +224,15 @@ export interface PlayerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'IsActive'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +242,9 @@ export interface PlayerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionEndedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionEndedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,7 +256,7 @@ export interface PlayerSession extends $ObjectTypeDefinition {
        *
        *   display name: 'TotalScore'
        */
-      totalScore: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,9 +272,9 @@ export interface PlayerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WashPressureKpa'
+       *   display name: 'WashAttemptsCount'
        */
-      washPressureKpa: $PropertyDef<'double', 'nullable', 'single'>;
+      washAttemptsCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.PlayerSession';
     status: 'ACTIVE';

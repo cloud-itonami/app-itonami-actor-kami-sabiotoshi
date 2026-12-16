@@ -18,25 +18,33 @@ import type {
 
 export namespace SocialPipeline {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
+    | 'isEgressPermitted'
     | 'lastRunAt'
-    | 'outputCount'
+    | 'ontologyVerificationState'
     | 'pipelineName'
-    | 'triggerType'
+    | 'repositoryAnchorId'
+    | 'triggerSource'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly governingManifest: $SingleLinkAccessor<ActorManifest>;
     readonly processedSessions: PlayerSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +78,9 @@ export namespace SocialPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +90,9 @@ export namespace SocialPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'OutputCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outputCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +102,15 @@ export namespace SocialPipeline {
     /**
      *   property status: active
      *
-     *   display name: 'TriggerType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly triggerType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggerSource'
+     */
+    readonly triggerSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface SocialPipeline extends $ObjectTypeDefinition {
     strictProps: SocialPipeline.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPipeline';
-    description: 'A governed social pipeline that processes player interactions and generates derived social signals around rusty items.';
+    description: 'A governed pipeline that derives social signals and engagement metrics from player and item interactions.';
     displayName: 'Social Pipeline';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface SocialPipeline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      governingManifest: $ObjectMetadata.Link<ActorManifest, false>;
       processedSessions: $ObjectMetadata.Link<PlayerSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +214,9 @@ export interface SocialPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IsEgressPermitted'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +226,9 @@ export interface SocialPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OutputCount'
+       *   display name: 'OntologyVerificationState'
        */
-      outputCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +238,15 @@ export interface SocialPipeline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TriggerType'
+       *   display name: 'RepositoryAnchorId'
        */
-      triggerType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggerSource'
+       */
+      triggerSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

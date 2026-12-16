@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scoreRustZone {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    difficultyTier: {
-      displayName: 'DifficultyTier';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +47,29 @@ export namespace scoreRustZone {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    lastScoredAt: {
+      displayName: 'LastScoredAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    pointValue: {
-      displayName: 'PointValue';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    surfaceAreaSqCm: {
-      displayName: 'SurfaceAreaSqCm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,8 +83,14 @@ export namespace scoreRustZone {
       nullable: false;
       type: 'string';
     };
-    zoneName: {
-      displayName: 'ZoneName';
+    washPressureKpa: {
+      displayName: 'WashPressureKpa';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    zoneLabel: {
+      displayName: 'ZoneLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +98,12 @@ export namespace scoreRustZone {
   };
 
   /**
-   * Updates the scoring state of a rust zone after a player session cleans patches within it.
+   * Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly difficultyTier: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +113,27 @@ export namespace scoreRustZone {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastScoredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly pointValue: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surfaceAreaSqCm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly zoneName: ActionParam.PrimitiveType<'string'>;
+    readonly washPressureKpa: ActionParam.PrimitiveType<'double'>;
+
+    readonly zoneLabel: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the scoring state of a rust zone after a player session cleans patches within it.
+     * Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scoreRustZone.Params,
@@ -132,29 +148,31 @@ export namespace scoreRustZone {
 }
 
 /**
- * Updates the scoring state of a rust zone after a player session cleans patches within it.
+ * Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} difficultyTier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} pointValue
- * @param {ActionParam.PrimitiveType<"double">} [surfaceAreaSqCm]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastScoredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} zoneName
+ * @param {ActionParam.PrimitiveType<"double">} washPressureKpa
+ * @param {ActionParam.PrimitiveType<"string">} zoneLabel
  */
 export interface scoreRustZone extends ActionDefinition<scoreRustZone.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scoreRustZone';
-    description: 'Updates the scoring state of a rust zone after a player session cleans patches within it.';
+    description: 'Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.';
     displayName: 'Score Rust Zone';
     modifiedEntities: {
       RustZone: {

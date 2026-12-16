@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerSocialPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,23 @@ export namespace triggerSocialPipeline {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     lastRunAt: {
       displayName: 'LastRunAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    outputCount: {
-      displayName: 'OutputCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     pipelineName: {
       displayName: 'PipelineName';
@@ -65,8 +71,14 @@ export namespace triggerSocialPipeline {
       nullable: false;
       type: 'string';
     };
-    triggerType: {
-      displayName: 'TriggerType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triggerSource: {
+      displayName: 'TriggerSource';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,11 @@ export namespace triggerSocialPipeline {
   };
 
   /**
-   * Manually triggers the derive:social pipeline to process recent player sessions.
+   * Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace triggerSocialPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastRunAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly outputCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pipelineName: ActionParam.PrimitiveType<'string'>;
 
-    readonly triggerType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triggerSource: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace triggerSocialPipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Manually triggers the derive:social pipeline to process recent player sessions.
+     * Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerSocialPipeline.Params,
@@ -132,29 +148,31 @@ export namespace triggerSocialPipeline {
 }
 
 /**
- * Manually triggers the derive:social pipeline to process recent player sessions.
+ * Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastRunAt
- * @param {ActionParam.PrimitiveType<"integer">} [outputCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} pipelineName
- * @param {ActionParam.PrimitiveType<"string">} triggerType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} triggerSource
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface triggerSocialPipeline extends ActionDefinition<triggerSocialPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerSocialPipeline';
-    description: 'Manually triggers the derive:social pipeline to process recent player sessions.';
+    description: 'Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.';
     displayName: 'Trigger Social Pipeline';
     modifiedEntities: {
       SocialPipeline: {

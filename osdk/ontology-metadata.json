@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-rusty-item": {
       "apiName": "create-rusty-item",
-      "description": "Creates a new rusty item record in the KAMI catalog with initial rust coverage and pricing.",
+      "description": "Registers a new vintage item into the KAMI wash catalog with initial rust coverage and era metadata.",
       "displayName": "Create Rusty Item",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,21 +118,21 @@
             }
           }
         },
-        "isActive": {
+        "isFullyRestored": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsFullyRestored",
           "required": false,
           "typeClasses": []
         },
-        "itemCategory": {
+        "itemEra": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ItemCategory",
+          "displayName": "ItemEra",
           "required": true,
           "typeClasses": []
         },
@@ -127,21 +145,30 @@
           "required": true,
           "typeClasses": []
         },
-        "originalPrice": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OriginalPrice",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "restoredPrice": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RestoredPrice",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "restorationScore": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RestorationScore",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "score-rust-zone": {
       "apiName": "score-rust-zone",
-      "description": "Updates the scoring state of a rust zone after a player session cleans patches within it.",
+      "description": "Applies wash pressure scoring to a rust zone, updating severity level and recording the last scored timestamp.",
       "displayName": "Score Rust Zone",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,12 +232,188 @@
           "required": true,
           "typeClasses": []
         },
-        "difficultyTier": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastScoredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastScoredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "DifficultyTier",
+          "displayName": "SeverityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "washPressureKpa": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WashPressureKpa",
+          "required": true,
+          "typeClasses": []
+        },
+        "zoneLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ZoneLabel",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.score-rust-zone",
+      "status": "ACTIVE"
+    },
+    "start-player-session": {
+      "apiName": "start-player-session",
+      "description": "Initiates a new governed player session for a KAMI wash game participant, linking to targeted items.",
+      "displayName": "Start Player Session",
+      "operations": [
+        {
+          "objectTypeApiName": "PlayerSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -294,161 +506,12 @@
           "required": false,
           "typeClasses": []
         },
-        "pointValue": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PointValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "surfaceAreaSqCm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SurfaceAreaSqCm",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "zoneName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ZoneName",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.score-rust-zone",
-      "status": "ACTIVE"
-    },
-    "start-player-session": {
-      "apiName": "start-player-session",
-      "description": "Initiates a new gameplay session for a player targeting a specific rusty item.",
-      "displayName": "Start Player Session",
-      "operations": [
-        {
-          "objectTypeApiName": "PlayerSession",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCompleted",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -461,13 +524,13 @@
           "required": true,
           "typeClasses": []
         },
-        "sessionEndedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SessionEndedAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sessionStartedAt": {
@@ -481,7 +544,7 @@
         },
         "totalScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
           "displayName": "TotalScore",
@@ -506,13 +569,13 @@
           "required": true,
           "typeClasses": []
         },
-        "washPressureKpa": {
+        "washAttemptsCount": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "WashPressureKpa",
-          "required": false,
+          "displayName": "WashAttemptsCount",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -521,7 +584,7 @@
     },
     "trigger-social-pipeline": {
       "apiName": "trigger-social-pipeline",
-      "description": "Manually triggers the derive:social pipeline to process recent player sessions.",
+      "description": "Executes a social derivation pipeline from a trigger source event, respecting egress and validation digest constraints.",
       "displayName": "Trigger Social Pipeline",
       "operations": [
         {
@@ -530,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -619,13 +691,13 @@
             }
           }
         },
-        "isEnabled": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnabled",
-          "required": false,
+          "displayName": "IsEgressPermitted",
+          "required": true,
           "typeClasses": []
         },
         "lastRunAt": {
@@ -634,15 +706,15 @@
           },
           "description": "",
           "displayName": "LastRunAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "outputCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OutputCount",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -655,12 +727,21 @@
           "required": true,
           "typeClasses": []
         },
-        "triggerType": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TriggerType",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triggerSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriggerSource",
           "required": true,
           "typeClasses": []
         },
@@ -688,7 +769,7 @@
     },
     "update-actor-manifest": {
       "apiName": "update-actor-manifest",
-      "description": "Applies a versioned update to the actor manifest, modifying capabilities or graph labels.",
+      "description": "Applies a governed update to the kami-sabiotoshi actor manifest record, refreshing capabilities and execution mode.",
       "displayName": "Update Actor Manifest",
       "operations": [
         {
@@ -706,12 +787,30 @@
           "required": true,
           "typeClasses": []
         },
-        "capabilityCount": {
+        "actorRole": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapabilityCount",
+          "displayName": "ActorRole",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilities": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Capabilities",
           "required": true,
           "typeClasses": []
         },
@@ -769,15 +868,6 @@
             }
           }
         },
-        "familyRole": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FamilyRole",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -813,21 +903,30 @@
             }
           }
         },
-        "lastUpdated": {
+        "manifestUpdatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "ManifestUpdatedAt",
           "required": false,
           "typeClasses": []
         },
-        "manifestVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManifestVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -856,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-actor-kami-sabiotoshi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,10 +1066,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "declaredPipelines",
+          "apiName": "governedPipelines",
           "cardinality": "MANY",
-          "displayName": "declaredPipelines",
-          "linkTypeRid": "ri.ActorManifest.manifest-declares-pipeline.SocialPipeline",
+          "displayName": "governedPipelines",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-pipeline.SocialPipeline",
           "objectTypeApiName": "SocialPipeline",
           "status": "ACTIVE"
         }
@@ -987,7 +1078,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "The governed manifest record for the kami-sabiotoshi actor, defining capabilities, graph labels, and DID identity.",
+        "description": "The governed manifest record for the kami-sabiotoshi resident actor, declaring capabilities and graph labels.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1009,12 +1100,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capabilityCount": {
+          "actorRole": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CapabilityCount",
-            "rid": "ri.ActorManifest.capabilityCount",
+            "displayName": "ActorRole",
+            "rid": "ri.ActorManifest.actorRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilities": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Capabilities",
+            "rid": "ri.ActorManifest.capabilities",
             "status": {
               "type": "active"
             },
@@ -1069,18 +1184,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "familyRole": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FamilyRole",
-            "rid": "ri.ActorManifest.familyRole",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1093,24 +1196,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "manifestUpdatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.ActorManifest.lastUpdated",
+            "displayName": "ManifestUpdatedAt",
+            "rid": "ri.ActorManifest.manifestUpdatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestVersion",
-            "rid": "ri.ActorManifest.manifestVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1266,7 @@
     "PlayerSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1163,17 +1278,26 @@
           "apiName": "targetedItems",
           "cardinality": "MANY",
           "displayName": "targetedItems",
-          "linkTypeRid": "ri.PlayerSession.session-targets-item.RustyItem",
+          "linkTypeRid": "ri.PlayerSession.player-session-targets-item.RustyItem",
           "objectTypeApiName": "RustyItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pipelineRecord",
+          "apiName": "sourcePipeline",
           "cardinality": "ONE",
-          "displayName": "pipelineRecord",
+          "displayName": "sourcePipeline",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPipeline.pipeline-processes-session.PlayerSession",
+          "linkTypeRid": "ri.SocialPipeline.social-pipeline-processes-session.PlayerSession",
           "objectTypeApiName": "SocialPipeline",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "scoredZone",
+          "cardinality": "ONE",
+          "displayName": "scoredZone",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RustZone.rust-zone-scored-by-session.PlayerSession",
+          "objectTypeApiName": "RustZone",
           "status": "ACTIVE"
         }
       ],
@@ -1181,7 +1305,7 @@
         "aliases": [],
         "apiName": "PlayerSession",
         "datasources": [],
-        "description": "A single gameplay session where a player uses the KAMI high-pressure wash to clean a rusty item.",
+        "description": "A governed session record tracking a player's interaction with the KAMI wash game.",
         "displayName": "Player Session",
         "icon": {
           "color": "#2D72D2",
@@ -1191,6 +1315,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PlayerSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1251,12 +1387,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompleted": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompleted",
-            "rid": "ri.PlayerSession.isCompleted",
+            "displayName": "IsActive",
+            "rid": "ri.PlayerSession.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PlayerSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1275,12 +1423,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionEndedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "SessionEndedAt",
-            "rid": "ri.PlayerSession.sessionEndedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PlayerSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1449,7 @@
           },
           "totalScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
             "displayName": "TotalScore",
             "rid": "ri.PlayerSession.totalScore",
@@ -1335,12 +1483,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "washPressureKpa": {
+          "washAttemptsCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "WashPressureKpa",
-            "rid": "ri.PlayerSession.washPressureKpa",
+            "displayName": "WashAttemptsCount",
+            "rid": "ri.PlayerSession.washAttemptsCount",
             "status": {
               "type": "active"
             },
@@ -1357,7 +1505,7 @@
     "RustZone": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,20 +1514,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentItem",
-          "cardinality": "ONE",
-          "displayName": "parentItem",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RustyItem.item-has-rust-zone.RustZone",
+          "apiName": "rustZones",
+          "cardinality": "MANY",
+          "displayName": "rustZones",
+          "linkTypeRid": "ri.RustZone.rust-zone-belongs-to-item.RustyItem",
           "objectTypeApiName": "RustyItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "belongingItems",
+          "apiName": "scoringSessions",
           "cardinality": "MANY",
-          "displayName": "belongingItems",
-          "linkTypeRid": "ri.RustZone.rust-zone-belongs-to-item.RustyItem",
-          "objectTypeApiName": "RustyItem",
+          "displayName": "scoringSessions",
+          "linkTypeRid": "ri.RustZone.rust-zone-scored-by-session.PlayerSession",
+          "objectTypeApiName": "PlayerSession",
           "status": "ACTIVE"
         }
       ],
@@ -1387,7 +1534,7 @@
         "aliases": [],
         "apiName": "RustZone",
         "datasources": [],
-        "description": "A scored region on a rusty item representing a cluster of rust patches with associated difficulty and point values.",
+        "description": "A specific geographic or logical zone on a rusty item where rust accumulation is scored and monitored.",
         "displayName": "Rust Zone",
         "icon": {
           "color": "#2D72D2",
@@ -1397,24 +1544,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RustZone.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RustZone.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "difficultyTier": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DifficultyTier",
-            "rid": "ri.RustZone.difficultyTier",
+            "displayName": "CreatedAt",
+            "rid": "ri.RustZone.createdAt",
             "status": {
               "type": "active"
             },
@@ -1469,36 +1616,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "lastScoredAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RustZone.isActive",
+            "displayName": "LastScoredAt",
+            "rid": "ri.RustZone.lastScoredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pointValue": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RustZone.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RustZone.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PointValue",
-            "rid": "ri.RustZone.pointValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "surfaceAreaSqCm": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SurfaceAreaSqCm",
-            "rid": "ri.RustZone.surfaceAreaSqCm",
+            "displayName": "SeverityLevel",
+            "rid": "ri.RustZone.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1529,12 +1688,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "zoneName": {
+          "washPressureKpa": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WashPressureKpa",
+            "rid": "ri.RustZone.washPressureKpa",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoneLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ZoneName",
-            "rid": "ri.RustZone.zoneName",
+            "displayName": "ZoneLabel",
+            "rid": "ri.RustZone.zoneLabel",
             "status": {
               "type": "active"
             },
@@ -1551,7 +1722,7 @@
     "RustyItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1560,10 +1731,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "rustZones",
-          "cardinality": "MANY",
-          "displayName": "rustZones",
-          "linkTypeRid": "ri.RustyItem.item-has-rust-zone.RustZone",
+          "apiName": "parentItem",
+          "cardinality": "ONE",
+          "displayName": "parentItem",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RustZone.rust-zone-belongs-to-item.RustyItem",
           "objectTypeApiName": "RustZone",
           "status": "ACTIVE"
         },
@@ -1572,17 +1744,26 @@
           "cardinality": "ONE",
           "displayName": "sessionRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PlayerSession.session-targets-item.RustyItem",
+          "linkTypeRid": "ri.PlayerSession.player-session-targets-item.RustyItem",
           "objectTypeApiName": "PlayerSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "zoneRecord",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "zoneRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RustZone.rust-zone-belongs-to-item.RustyItem",
-          "objectTypeApiName": "RustZone",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-sabiotoshi-actor-to-repository-anchor.RustyItem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-sabiotoshi-actor-to-canonical-parent.RustyItem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1590,7 +1771,7 @@
         "aliases": [],
         "apiName": "RustyItem",
         "datasources": [],
-        "description": "A vintage item in the KAMI catalog that players can blast rust off to restore.",
+        "description": "A vintage item in the KAMI wash catalog that carries rust zones and is targeted for restoration by players.",
         "displayName": "Rusty Item",
         "icon": {
           "color": "#2D72D2",
@@ -1600,6 +1781,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RustyItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogedAt",
+            "rid": "ri.RustyItem.catalogedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1660,24 +1865,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isFullyRestored": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RustyItem.isActive",
+            "displayName": "IsFullyRestored",
+            "rid": "ri.RustyItem.isFullyRestored",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "itemCategory": {
+          "itemEra": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ItemCategory",
-            "rid": "ri.RustyItem.itemCategory",
+            "displayName": "ItemEra",
+            "rid": "ri.RustyItem.itemEra",
             "status": {
               "type": "active"
             },
@@ -1696,24 +1901,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originalPrice": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "OriginalPrice",
-            "rid": "ri.RustyItem.originalPrice",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RustyItem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "restoredPrice": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RestoredPrice",
-            "rid": "ri.RustyItem.restoredPrice",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RustyItem.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "restorationScore": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RestorationScore",
+            "rid": "ri.RustyItem.restorationScore",
             "status": {
               "type": "active"
             },
@@ -1766,7 +1983,7 @@
     "SocialPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1778,16 +1995,16 @@
           "apiName": "processedSessions",
           "cardinality": "MANY",
           "displayName": "processedSessions",
-          "linkTypeRid": "ri.SocialPipeline.pipeline-processes-session.PlayerSession",
+          "linkTypeRid": "ri.SocialPipeline.social-pipeline-processes-session.PlayerSession",
           "objectTypeApiName": "PlayerSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "declaringManifest",
+          "apiName": "governingManifest",
           "cardinality": "ONE",
-          "displayName": "declaringManifest",
+          "displayName": "governingManifest",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorManifest.manifest-declares-pipeline.SocialPipeline",
+          "linkTypeRid": "ri.ActorManifest.actor-manifest-governs-pipeline.SocialPipeline",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1796,7 +2013,7 @@
         "aliases": [],
         "apiName": "SocialPipeline",
         "datasources": [],
-        "description": "A governed social pipeline that processes player interactions and generates derived social signals around rusty items.",
+        "description": "A governed pipeline that derives social signals and engagement metrics from player and item interactions.",
         "displayName": "Social Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1806,6 +2023,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1866,12 +2095,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.SocialPipeline.isEnabled",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.SocialPipeline.isEgressPermitted",
             "status": {
               "type": "active"
             },
@@ -1890,12 +2119,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "OutputCount",
-            "rid": "ri.SocialPipeline.outputCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1914,12 +2143,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggerType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TriggerType",
-            "rid": "ri.SocialPipeline.triggerType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerSource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriggerSource",
+            "rid": "ri.SocialPipeline.triggerSource",
             "status": {
               "type": "active"
             },
@@ -1956,54 +2197,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiSabiotoshiActorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiSabiotoshiActorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-sabiotoshi-actor-to-repository-anchor.RustyItem",
+          "objectTypeApiName": "RustyItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiSabiotoshiActorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiSabiotoshiActorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-sabiotoshi-actor-to-canonical-parent.RustyItem",
+          "objectTypeApiName": "RustyItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiActorKamiSabiotoshi",
-    "description": "Governed ontology for the KAMI high-pressure wash game where players blast rust off vintage items to restore them, covering item catalog, rust-zone scoring, and social pipelines.",
+    "description": "Governed ontology for the KAMI high-pressure wash game where players blast rust off vintage items to restore them, covering item catalog, rust-zone scoring, player sessions, and social pipelines.",
     "displayName": "Kami Sabi-Otoshi Actor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-kami-sabiotoshi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

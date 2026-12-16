@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RustyItem } from './RustyItem.js';
+import type { PlayerSession } from './PlayerSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +18,39 @@ import type {
 
 export namespace RustZone {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'difficultyTier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'pointValue'
-    | 'surfaceAreaSqCm'
+    | 'lastScoredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneName';
+    | 'washPressureKpa'
+    | 'zoneLabel';
 
   export interface Links {
-    readonly belongingItems: RustyItem.ObjectSet;
-    readonly parentItem: $SingleLinkAccessor<RustyItem>;
+    readonly rustZones: RustyItem.ObjectSet;
+    readonly scoringSessions: PlayerSession.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DifficultyTier'
+     *   display name: 'CreatedAt'
      */
-    readonly difficultyTier: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +78,27 @@ export namespace RustZone {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastScoredAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastScoredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PointValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pointValue: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceAreaSqCm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly surfaceAreaSqCm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +114,15 @@ export namespace RustZone {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneName'
+     *   display name: 'WashPressureKpa'
      */
-    readonly zoneName: $PropType['string'] | undefined;
+    readonly washPressureKpa: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ZoneLabel'
+     */
+    readonly zoneLabel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -138,7 +153,7 @@ export interface RustZone extends $ObjectTypeDefinition {
     strictProps: RustZone.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RustZone';
-    description: 'A scored region on a rusty item representing a cluster of rust patches with associated difficulty and point values.';
+    description: 'A specific geographic or logical zone on a rusty item where rust accumulation is scored and monitored.';
     displayName: 'Rust Zone';
     icon: {
       type: 'blueprint';
@@ -147,14 +162,14 @@ export interface RustZone extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      belongingItems: $ObjectMetadata.Link<RustyItem, true>;
-      parentItem: $ObjectMetadata.Link<RustyItem, false>;
+      rustZones: $ObjectMetadata.Link<RustyItem, true>;
+      scoringSessions: $ObjectMetadata.Link<PlayerSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,15 +178,15 @@ export interface RustZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DifficultyTier'
+       *   display name: 'CreatedAt'
        */
-      difficultyTier: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,21 +214,27 @@ export interface RustZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastScoredAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastScoredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PointValue'
+       *   display name: 'OntologyVerificationState'
        */
-      pointValue: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceAreaSqCm'
+       *   display name: 'RepositoryAnchorId'
        */
-      surfaceAreaSqCm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,9 +250,15 @@ export interface RustZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneName'
+       *   display name: 'WashPressureKpa'
        */
-      zoneName: $PropertyDef<'string', 'nullable', 'single'>;
+      washPressureKpa: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ZoneLabel'
+       */
+      zoneLabel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RustZone';
     status: 'ACTIVE';
